@@ -1,0 +1,34 @@
+appId: com.azubi.berichtsheft
+productName: Azubi Berichtsheft
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-Setup-${version}.${ext}
+  publisherName: Azubi Berichtsheft
+mac:
+  target:
+    - dmg
+  category: public.app-category.productivity
+linux:
+  target:
+    - AppImage
+  category: Office
+
+# Auto-Update Konfiguration
+publish:
+  provider: github
+  owner: zlads
+  repo: azubi-berichtsheft
+  releaseType: release
+
+# Deaktiviere Code-Signing für Development
+electronDownload:
+  mirror: https://github.com/electron/electron/releases/download/
+forceCodeSigning: false
